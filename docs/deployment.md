@@ -137,7 +137,7 @@ For a read-only endpoint, keep the port, the configuration file and `MCP_ALLOWED
 - With sign-in, run exactly one container. A second one using the same state file overwrites sign-ins and client registrations, with no error logged.
 - The image's healthcheck calls `/health`. For readiness and shutdown behaviour, see [operations.md](operations.md).
 
-Without Docker, run `npx @professional-wiki/mediawiki-mcp-server` with `MCP_TRANSPORT=http`. It listens on `127.0.0.1:3000`; see `MCP_BIND` and `PORT` under [Environment variables](#environment-variables).
+Without Docker, run `npx @ljq29/mediawiki-mcp-server` with `MCP_TRANSPORT=http`. It listens on `127.0.0.1:3000`; see `MCP_BIND` and `PORT` under [Environment variables](#environment-variables).
 
 ### Image tags
 
@@ -159,7 +159,7 @@ Release images are signed with [cosign](https://github.com/sigstore/cosign) keyl
 
 ```bash
 cosign verify ghcr.io/professionalwiki/mediawiki-mcp-server@<digest> \
-  --certificate-identity-regexp 'https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/.github/workflows/publish-image.yml@.*' \
+  --certificate-identity-regexp 'https://github.com/ljq29/MediaWiki-MCP-Server/.github/workflows/publish-image.yml@.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 

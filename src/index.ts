@@ -1,6 +1,13 @@
 #!/usr/bin/env node
 
 async function main(): Promise<void> {
+	const args = process.argv.slice(2);
+	if (args.includes('--help') || args.includes('--version')) {
+		const { cliHelp, packageVersion } = await import('./config/cliConfig.ts');
+		console.log(args.includes('--help') ? cliHelp : packageVersion());
+		return;
+	}
+
 	// Before anything can log: stdout belongs to the stdio transport, and a
 	// dependency writing there corrupts the JSON-RPC stream. Imported
 	// dynamically like the transports below so a failure here still reaches the

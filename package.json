@@ -1,8 +1,8 @@
 {
-	"name": "@professional-wiki/mediawiki-mcp-server",
-	"version": "0.25.0",
+	"name": "@ljq29/mediawiki-mcp-server",
+	"version": "0.25.0-cli.1",
 	"description": "Model Context Protocol (MCP) server for MediaWiki",
-	"mcpName": "io.github.ProfessionalWiki/mediawiki-mcp-server",
+	"mcpName": "io.github.ljq29/mediawiki-mcp-server",
 	"keywords": [
 		"modelcontextprotocol",
 		"mcp",
@@ -14,9 +14,9 @@
 		"wikibase",
 		"smw"
 	],
-	"homepage": "https://github.com/ProfessionalWiki/MediaWiki-MCP-Server",
+	"homepage": "https://github.com/ljq29/MediaWiki-MCP-Server",
 	"bugs": {
-		"url": "https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/issues"
+		"url": "https://github.com/ljq29/MediaWiki-MCP-Server/issues"
 	},
 	"license": "MIT",
 	"author": {
@@ -34,7 +34,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/ProfessionalWiki/MediaWiki-MCP-Server.git"
+		"url": "git+https://github.com/ljq29/MediaWiki-MCP-Server.git"
 	},
 	"engines": {
 		"node": ">=22.19.0"

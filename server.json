@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.ProfessionalWiki/mediawiki-mcp-server",
+  "name": "io.github.ljq29/mediawiki-mcp-server",
   "title": "MediaWiki MCP Server",
   "description": "MCP server enabling AI clients to interact with any MediaWiki wiki through standard tools",
-  "version": "0.25.0",
+  "version": "0.25.0-cli.1",
   "repository": {
-    "url": "https://github.com/ProfessionalWiki/MediaWiki-MCP-Server",
+    "url": "https://github.com/ljq29/MediaWiki-MCP-Server",
     "source": "github"
   },
   "packages": [
@@ -113,7 +113,7 @@
         },
         {
           "name": "MCP_USER_AGENT",
-          "description": "Replaces the User-Agent header of every outbound request, which defaults to mediawiki-mcp-server/<version> (https://github.com/ProfessionalWiki/MediaWiki-MCP-Server). If you set it, give a name and an email or URL, e.g. 'ExampleBot/1.0 (bot@example.org)'."
+          "description": "Replaces the User-Agent header of every outbound request, which defaults to mediawiki-mcp-server/<version> (https://github.com/ljq29/MediaWiki-MCP-Server). If you set it, give a name and an email or URL, e.g. 'ExampleBot/1.0 (bot@example.org)'."
         },
         {
           "name": "PORT",
@@ -125,8 +125,8 @@
     },
     {
       "registryType": "npm",
-      "identifier": "@professional-wiki/mediawiki-mcp-server",
-      "version": "0.25.0",
+      "identifier": "@ljq29/mediawiki-mcp-server",
+      "version": "0.25.0-cli.1",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
@@ -228,7 +228,7 @@
         },
         {
           "name": "MCP_USER_AGENT",
-          "description": "Replaces the User-Agent header of every outbound request, which defaults to mediawiki-mcp-server/<version> (https://github.com/ProfessionalWiki/MediaWiki-MCP-Server). If you set it, give a name and an email or URL, e.g. 'ExampleBot/1.0 (bot@example.org)'."
+          "description": "Replaces the User-Agent header of every outbound request, which defaults to mediawiki-mcp-server/<version> (https://github.com/ljq29/MediaWiki-MCP-Server). If you set it, give a name and an email or URL, e.g. 'ExampleBot/1.0 (bot@example.org)'."
         },
         {
           "name": "PORT",

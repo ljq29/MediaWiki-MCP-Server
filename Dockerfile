@@ -19,7 +19,7 @@ LABEL org.opencontainers.image.title="MediaWiki MCP Server" \
       org.opencontainers.image.description="Model Context Protocol (MCP) server for MediaWiki" \
       org.opencontainers.image.authors="Professional Wiki" \
       org.opencontainers.image.url="https://professional.wiki/en/mediawiki-mcp-server" \
-      org.opencontainers.image.source="https://github.com/ProfessionalWiki/MediaWiki-MCP-Server" \
+      org.opencontainers.image.source="https://github.com/ljq29/MediaWiki-MCP-Server" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.revision="${GIT_SHA}"
 

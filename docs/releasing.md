@@ -1,36 +1,18 @@
 # Releasing
 
-How to cut a new release of the MediaWiki MCP Server. Maintainers only.
+How to cut a new release of this fork. Maintainers only.
 
 ## 1. Review the CHANGELOG
 
-[CHANGELOG.md](../CHANGELOG.md) accumulates entries under `## [Unreleased]` as PRs land. Before tagging, review that section, polish the wording, and commit any prose tweaks. The Unreleased entries become the GitHub Release body verbatim.
+[CHANGELOG.md](../CHANGELOG.md) accumulates entries under `## [Unreleased]`. Before tagging, review that section. The entries become the GitHub Release body.
 
 ## 2. Create a release with `npm version`
 
 ```sh
-# For patch release (0.1.1 → 0.1.2)
-npm version patch
-
-# For minor release (0.1.1 → 0.2.0)
-npm version minor
-
-# For major release (0.1.1 → 1.0.0)
-npm version major
-
-# Or specify exact version
-npm version 0.2.0
+npm version 0.25.0-cli.1
 ```
 
-This command automatically:
-
-- Updates `package.json` and `package-lock.json`
-- Syncs the version and shared metadata across the distribution manifests via `scripts/sync-manifests.cjs` (see [distribution.md](distribution.md#fields-the-sync-script-owns) for the per-manifest field list)
-- Promotes `## [Unreleased]` in `CHANGELOG.md` to `## [<version>] - <today>` and refreshes the link references
-- Creates a git commit
-- Creates a git tag (e.g. `v0.2.0`)
-
-The `preversion` hook runs `npm run preflight` first (install, lint, server.json validation, test, build, bundle) and aborts the release if any step fails.
+The version hooks run the full preflight, update the distribution manifests, promote the Unreleased changelog section, and create the release commit and tag. Use the next appropriate version for subsequent releases.
 
 ## 3. Push to GitHub
 
@@ -38,11 +20,20 @@ The `preversion` hook runs `npm run preflight` first (install, lint, server.json
 git push origin master --follow-tags
 ```
 
-The `release` GitHub workflow triggers automatically on the tag and:
+The tag triggers the Release workflow. It runs the full preflight on Ubuntu and creates a [GitHub Release](https://github.com/ljq29/MediaWiki-MCP-Server/releases) containing:
 
-- Builds the `.mcpb` bundle and attaches it to a new [GitHub Release](https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/releases), using the new `CHANGELOG.md` section as the release body.
-- Publishes the package to [NPM](https://www.npmjs.com/package/@professional-wiki/mediawiki-mcp-server).
-- Publishes to the [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.professionalwiki/mediawiki-mcp-server).
+- The `npm pack` tarball (`.tgz`).
+- The MCP Bundle (`.mcpb`).
 
-If one of those steps fails, re-run its job on its own from the failed run. A re-run replays the workflow file as it
-stood at the tagged commit, so a fix to the workflow itself only takes effect from the next tag.
+The workflow does not publish to npm or the MCP Registry. To publish the tarball to npm separately, authenticate with an npm account that can publish the `@ljq29` scope, then run:
+
+```sh
+npm publish --access public
+```
+
+Before publishing an install channel, test the exact packed artifact rather than the working tree:
+
+```sh
+npm pack
+npx ./ljq29-mediawiki-mcp-server-<version>.tgz --version
+```
