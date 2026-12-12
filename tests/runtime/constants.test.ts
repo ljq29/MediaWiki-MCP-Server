@@ -4,7 +4,7 @@ import { resolveUserAgent } from '../../src/runtime/constants.ts';
 describe('resolveUserAgent', () => {
 	it('identifies the server and a contact URL by default', () => {
 		expect(resolveUserAgent({})).toMatch(
-			/^mediawiki-mcp-server\/\S+ \(https:\/\/github\.com\/ProfessionalWiki\/MediaWiki-MCP-Server\)$/,
+			/^mediawiki-mcp-server\/\S+ \(https:\/\/github\.com\/ljq29\/MediaWiki-MCP-Server\)$/,
 		);
 	});
 
