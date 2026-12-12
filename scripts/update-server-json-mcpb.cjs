@@ -30,7 +30,7 @@ function main() {
 
 	const version = packageJson.version;
 	const sha256 = getFileSha256(MCPB_BUNDLE_PATH);
-	const downloadUrl = `https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/releases/download/v${version}/${MCPB_FILE}`;
+	const downloadUrl = `https://github.com/ljq29/MediaWiki-MCP-Server/releases/download/v${version}/${MCPB_FILE}`;
 
 	console.log(`Version: ${version}`);
 	console.log(`Bundle SHA256: ${sha256}`);

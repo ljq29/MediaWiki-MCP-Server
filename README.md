@@ -1,5 +1,5 @@
 # MediaWiki MCP Server
-[![NPM Version](https://img.shields.io/npm/v/%40professional-wiki%2Fmediawiki-mcp-server?color=red)](https://www.npmjs.com/package/@professional-wiki/mediawiki-mcp-server) [![MIT licensed](https://img.shields.io/npm/l/%40professional-wiki%2Fmediawiki-mcp-server)](./LICENSE)
+[![NPM Version](https://img.shields.io/npm/v/%40ljq29%2Fmediawiki-mcp-server?color=red)](https://www.npmjs.com/package/@ljq29/mediawiki-mcp-server) [![MIT licensed](https://img.shields.io/npm/l/%40ljq29%2Fmediawiki-mcp-server)](./LICENSE)
 
 An MCP (Model Context Protocol) server that enables Large Language Model (LLM) clients to interact with any MediaWiki wiki.
 
@@ -152,21 +152,32 @@ The variables below are relevant to any setup. Variables that only apply when se
 | Name | Description | Default |
 |---|---|---|
 | `CONFIG` | Path to your configuration file | `config.json` |
+| `WIKI_OAUTH_TOKEN` | OAuth2 access token for the wiki configured by [command-line mode](docs/configuration.md#command-line-configuration), used when `--wiki-token` is absent | `unset` |
+| `WIKI_USERNAME` | Bot Password username for command-line mode, used when `--wiki-username` is absent | `unset` |
+| `WIKI_PASSWORD` | Bot Password for command-line mode, used when `--wiki-password` is absent | `unset` |
 | `MCP_TRANSPORT` | Type of MCP server transport (`stdio` or `http`) | `stdio` |
 | `MCP_LOG_LEVEL` | Minimum severity for logger output. One of `debug`, `info`, `notice`, `warning`, `error`, `critical`, `alert`, `emergency`, or `silent`. | `debug` |
 | `MCP_CONTENT_MAX_BYTES` | Byte cap for the content bodies and result blocks tools return (wikitext, rendered HTML, diffs, original text files, statement and row listings), applied once per response. Tune to the target LLM client's tool-response budget. | `75000` |
 | `MCP_FILE_DATA_MAX_BYTES` | Hard cap on the base64-encoded size of a `get-file-data` rendition. A transport/safety backstop; tune the actual size per call with the tool's `width`. Over-cap renditions error rather than truncate. | `1000000` |
 | `MCP_UPLOAD_MAX_BYTES` | Memory cap on the server-side fetch used by `upload-file-from-url` / `update-file-from-url`. Files larger than this are handed to the wiki's own copy-upload instead of being buffered by the server. Guards this server's memory, not the wiki's `$wgMaxUploadSize`. | `104857600` |
-| `MCP_USER_AGENT` | Replaces the `User-Agent` header of every outbound request, so wiki operators can reach you. Give a name and an email or URL, e.g. `ExampleBot/1.0 (bot@example.org)`. | `mediawiki-mcp-server/<version> (https://github.com/ProfessionalWiki/MediaWiki-MCP-Server)` |
+| `MCP_USER_AGENT` | Replaces the `User-Agent` header of every outbound request, so wiki operators can reach you. Give a name and an email or URL, e.g. `ExampleBot/1.0 (bot@example.org)`. | `mediawiki-mcp-server/<version> (https://github.com/ljq29/MediaWiki-MCP-Server)` |
 | `MCP_OAUTH_CREDENTIALS_FILE` | Override the default credentials store path. Default: `~/.config/mediawiki-mcp/credentials.json` (Linux/macOS) or `%APPDATA%\mediawiki-mcp\credentials.json` (Windows). | `unset` |
 | `MCP_OAUTH_NO_BROWSER` | Set to `1` to skip launching a browser during the OAuth flow; the auth URL is logged to stderr instead. Useful in headless environments. | `unset` |
 
 ## Configuration
 
-> [!NOTE]
-> Config is only required when interacting with a private wiki or using authenticated tools.
+For one wiki, use command-line mode to connect without a configuration file:
 
-Create a `config.json` file to configure wiki connections. Use the `config.example.json` as a starting point.
+```bash
+npx -y @ljq29/mediawiki-mcp-server@latest \
+  --wiki-server https://mediawiki.example.org \
+  --wiki-script-path "" \
+  --wiki-read-only
+```
+
+Command-line mode disables wiki-management tools and cannot be combined with `CONFIG`. See [Command-line configuration](docs/configuration.md#command-line-configuration) for all options and authentication settings.
+
+For multiple wikis or advanced settings, create a `config.json` file. Use `config.example.json` as a starting point.
 
 ```json
 {
@@ -200,14 +211,14 @@ Tools marked 🔐 require authentication. Write tools (including extension-pack 
 
 ## Installation
 
-Pick your client below, or use the [standard configuration](#standard-configuration) if it is not listed. `CONFIG` is optional; without it the server targets English Wikipedia. To point it at your own wiki and set up authentication for writes, see [docs/configuration.md](docs/configuration.md).
+Pick your client below, or use the [standard configuration](#standard-configuration) if it is not listed. `CONFIG` is optional; without it the server targets English Wikipedia. Pass `--wiki-server` to configure one wiki without a file, or see [docs/configuration.md](docs/configuration.md) for file-based and authenticated setups.
 
 ### Claude Code
 
 Add this repository as a plugin marketplace, then install the bundled server:
 
 ```
-/plugin marketplace add ProfessionalWiki/MediaWiki-MCP-Server
+/plugin marketplace add ljq29/MediaWiki-MCP-Server
 /plugin install mediawiki-mcp-server@professional-wiki
 ```
 
@@ -218,9 +229,9 @@ When installed as a plugin, the tools are namespaced `mcp__plugin_mediawiki-mcp-
 To configure the server directly instead, see the [Claude Code MCP docs](https://docs.anthropic.com/en/docs/claude-code/mcp). The short version:
 
 ```bash
-claude mcp add mediawiki-mcp-server -- npx -y @professional-wiki/mediawiki-mcp-server@latest
+claude mcp add mediawiki-mcp-server -- npx -y @ljq29/mediawiki-mcp-server@latest
 # Environment variables go before the `--`:
-claude mcp add mediawiki-mcp-server -e CONFIG=path/to/config.json -- npx -y @professional-wiki/mediawiki-mcp-server@latest
+claude mcp add mediawiki-mcp-server -e CONFIG=path/to/config.json -- npx -y @ljq29/mediawiki-mcp-server@latest
 ```
 
 ### Codex
@@ -228,23 +239,23 @@ claude mcp add mediawiki-mcp-server -e CONFIG=path/to/config.json -- npx -y @pro
 Add this repository as a plugin marketplace, then install the bundled server:
 
 ```bash
-codex plugin marketplace add ProfessionalWiki/MediaWiki-MCP-Server
+codex plugin marketplace add ljq29/MediaWiki-MCP-Server
 codex plugin add mediawiki-mcp-server@professional-wiki
 ```
 
-To point the plugin at your own wiki, set `CONFIG` in the shell you launch Codex from, for example `export CONFIG=path/to/config.json`. Codex has no per-plugin configuration; if you would rather not set an environment variable, `codex mcp add mediawiki --env CONFIG=path/to/config.json -- npx -y @professional-wiki/mediawiki-mcp-server@latest` registers the server directly and takes precedence over the plugin's copy.
+To point the plugin at your own wiki, set `CONFIG` in the shell you launch Codex from, for example `export CONFIG=path/to/config.json`. Codex has no per-plugin configuration; if you would rather not set an environment variable, `codex mcp add mediawiki --env CONFIG=path/to/config.json -- npx -y @ljq29/mediawiki-mcp-server@latest` registers the server directly and takes precedence over the plugin's copy.
 
 See the [Codex plugins documentation](https://developers.openai.com/codex/plugins) for how to list, update, or remove plugins.
 
 ### Claude Desktop
 
-Download [MediaWiki-MCP-Server.mcpb](https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/releases/latest/download/MediaWiki-MCP-Server.mcpb) and double-click it to install the extension, which prompts for a configuration file path so you can point it at your own wiki instead of English Wikipedia.
+Download [MediaWiki-MCP-Server.mcpb](https://github.com/ljq29/MediaWiki-MCP-Server/releases/latest/download/MediaWiki-MCP-Server.mcpb) and double-click it to install the extension, which prompts for a configuration file path so you can point it at your own wiki instead of English Wikipedia.
 
 ### VS Code and Cursor
 
-[![Install in VS Code](https://img.shields.io/badge/Add%20to-VS%20Code-blue?style=for-the-badge&labelColor=%230e1116&color=%234076b5)](https://insiders.vscode.dev/redirect/mcp/install?name=mediawiki-mcp-server&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40professional-wiki%2Fmediawiki-mcp-server%40latest%22%5D%7D)
-[![Install in VS Code Insiders](https://img.shields.io/badge/Add%20to-VS%20Code%20Insiders-blue?style=for-the-badge&labelColor=%230e1116&color=%234f967e)](https://insiders.vscode.dev/redirect/mcp/install?name=mediawiki-mcp-server&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40professional-wiki%2Fmediawiki-mcp-server%40latest%22%5D%7D&quality=insiders)
-[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=mediawiki-mcp-server&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBwcm9mZXNzaW9uYWwtd2lraS9tZWRpYXdpa2ktbWNwLXNlcnZlckBsYXRlc3QiXX0%3D)
+[![Install in VS Code](https://img.shields.io/badge/Add%20to-VS%20Code-blue?style=for-the-badge&labelColor=%230e1116&color=%234076b5)](https://insiders.vscode.dev/redirect/mcp/install?name=mediawiki-mcp-server&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40ljq29%2Fmediawiki-mcp-server%40latest%22%5D%7D)
+[![Install in VS Code Insiders](https://img.shields.io/badge/Add%20to-VS%20Code%20Insiders-blue?style=for-the-badge&labelColor=%230e1116&color=%234f967e)](https://insiders.vscode.dev/redirect/mcp/install?name=mediawiki-mcp-server&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40ljq29%2Fmediawiki-mcp-server%40latest%22%5D%7D&quality=insiders)
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=mediawiki-mcp-server&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBsanEyOS9tZWRpYXdpa2ktbWNwLXNlcnZlckBsYXRlc3QiXX0)
 
 Or add the [standard configuration](#standard-configuration) by hand.
 
@@ -264,7 +275,7 @@ OpenCode uses its own configuration shape rather than `mcpServers`; add this to 
   "mcp": {
     "mediawiki-mcp-server": {
       "type": "local",
-      "command": ["npx", "-y", "@professional-wiki/mediawiki-mcp-server@latest"],
+      "command": ["npx", "-y", "@ljq29/mediawiki-mcp-server@latest"],
       "environment": {
         "CONFIG": "path/to/config.json"
       }
@@ -290,7 +301,7 @@ Most clients read the same server block. Paste it into the file listed for your 
   "mcpServers": {
     "mediawiki-mcp-server": {
       "command": "npx",
-      "args": ["-y", "@professional-wiki/mediawiki-mcp-server@latest"],
+      "args": ["-y", "@ljq29/mediawiki-mcp-server@latest"],
       "env": {
         "CONFIG": "path/to/config.json"
       }
@@ -299,11 +310,11 @@ Most clients read the same server block. Paste it into the file listed for your 
 }
 ```
 
-For any other client, `npx add-mcp @professional-wiki/mediawiki-mcp-server` may work: [add-mcp](https://github.com/neon-solutions/add-mcp) is a community CLI that writes your client's configuration file for you. It sets the launch command only; add `CONFIG` yourself to point at your own wiki.
+For any other client, `npx add-mcp @ljq29/mediawiki-mcp-server` may work: [add-mcp](https://github.com/neon-solutions/add-mcp) is a community CLI that writes your client's configuration file for you. It sets the launch command only; add `CONFIG` yourself to point at your own wiki.
 
 ## Deployment
 
-Running the server as a remote HTTP endpoint for other users has its own configuration requirements — see [docs/deployment.md](docs/deployment.md). A pre-built image is published at `ghcr.io/professionalwiki/mediawiki-mcp-server`. For day-2 operations (logs, `/health`/`/ready`, metrics, graceful shutdown), see [docs/operations.md](docs/operations.md).
+Running the server as a remote HTTP endpoint for other users has its own configuration requirements — see [docs/deployment.md](docs/deployment.md). A pre-built image is published at `ghcr.io/ljq29/mediawiki-mcp-server`. For day-2 operations (logs, `/health`/`/ready`, metrics, graceful shutdown), see [docs/operations.md](docs/operations.md).
 
 ## Security
 
@@ -314,7 +325,7 @@ Defaults are safe for single-user use. Before exposing the HTTP transport to oth
 - **Uploads are opt-in.** `upload-file` is disabled until you list allowed directories in `uploadDirs` or `MCP_UPLOAD_DIRS`. See [docs/configuration.md — upload directories](docs/configuration.md#upload-directories).
 - **Internal destinations need `MCP_TRUSTED_HOSTS`.** Outbound fetches are SSRF-guarded: a destination resolving to a private or loopback address (e.g. a Docker-network alias like `mediawiki.svc`) is refused until you list its host in `MCP_TRUSTED_HOSTS`. See [docs/deployment.md — outbound SSRF guard](docs/deployment.md#outbound-ssrf-guard).
 
-Report a vulnerability via GitHub's [security advisory form](https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/security/advisories/new) — full policy in [SECURITY.md](SECURITY.md).
+Report a vulnerability via GitHub's [security advisory form](https://github.com/ljq29/MediaWiki-MCP-Server/security/advisories/new) — full policy in [SECURITY.md](SECURITY.md).
 
 ## Contributing
 

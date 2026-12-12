@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@professional-wiki/mediawiki-mcp-server@latest"
+        "@ljq29/mediawiki-mcp-server@latest"
       ],
       "env_vars": [
         "CONFIG"

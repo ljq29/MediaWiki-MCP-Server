@@ -30,7 +30,7 @@ let promoted = changelog.replace(
 	`${unreleasedHeading}\n\n${versionHeading} - ${today}`,
 );
 
-const repoCompareBase = 'https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/compare';
+const repoCompareBase = 'https://github.com/ljq29/MediaWiki-MCP-Server/compare';
 const previousTagMatch = promoted.match(
 	/\[Unreleased\]:.*compare\/(v[^.]+\.[^.]+\.[^.]+)\.\.\.HEAD/,
 );

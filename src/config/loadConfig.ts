@@ -3,6 +3,7 @@ import * as path from 'path';
 import { logger } from '../runtime/logger.ts';
 import { errorMessage } from '../errors/errorMessage.ts';
 import { wikiKeyProblem, wikiKeyProblemMessage } from '../runtime/wikiKey.ts';
+import { parseCliConfig } from './cliConfig.ts';
 
 export interface WikiConfig {
 	/**
@@ -419,6 +420,11 @@ function applyOAuth2ClientSecretOverride(
 }
 
 export function loadConfigFromFile(): Config {
+	const cliConfig = parseCliConfig(process.argv.slice(2), process.env);
+	if (cliConfig !== undefined) {
+		return parseConfig(JSON.stringify(cliConfig), process.env, fs.realpathSync);
+	}
+
 	const configPath = process.env.CONFIG || 'config.json';
 	if (!fs.existsSync(configPath)) {
 		if (process.env.CONFIG) {

@@ -5,7 +5,7 @@ import { usesOAuthSignIn } from '../runtime/authShape.ts';
 import { stripTrailingSlashes } from '../runtime/trailingSlashes.ts';
 
 const RESOURCE_DOCUMENTATION =
-	'https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/blob/master/docs/configuration.md#oauth';
+	'https://github.com/ljq29/MediaWiki-MCP-Server/blob/master/docs/configuration.md#oauth';
 
 export interface ProtectedResourceInput {
 	wikis: Record<string, { oauth2ClientId?: string | null }>;

@@ -2,6 +2,40 @@
 
 Covers configuration topics beyond the basic `config.json` shape documented in [README.md](../README.md#configuration): the full field reference, environment variable substitution, secret sources, plaintext fallback, and the `tags`, `attributeEdits` and `bot` fields.
 
+## Command-line configuration
+
+Pass `--wiki-server` to configure one wiki entirely through command-line options, without reading a `config.json` file:
+
+```bash
+npx -y @ljq29/mediawiki-mcp-server@latest \
+  --wiki-server https://mediawiki.example.org \
+  --wiki-article-path /wiki \
+  --wiki-script-path "" \
+  --wiki-read-only
+```
+
+Command-line mode disables the `add-wiki` and `remove-wiki` tools because runtime changes could not be persisted. `CONFIG` and `--wiki-server` are mutually exclusive. Without `--wiki-server`, configuration behaves as before; use `config.json` for multiple wikis, upload directory lists, change tags, or exec-backed secrets.
+
+| Option | Description | Default |
+|---|---|---|
+| `--wiki-server <url>` | Absolute HTTP(S) base URL; enables command-line mode | Required in command-line mode |
+| `--wiki-key <key>` | Wiki key used by tool arguments and resources | Server host, including a non-default port |
+| `--wiki-name <name>` | Display name | Wiki key |
+| `--wiki-public-server <url>` | Browser-facing base URL when different from `server` | `server` |
+| `--wiki-article-path <path>` | Article path | `/wiki` |
+| `--wiki-script-path <path>` | Script path; pass an empty string for a root installation | `/w` |
+| `--wiki-read-only` | Refuse and hide write tools | `false` |
+| `--wiki-private` | Require authentication for reads | `false` |
+| `--wiki-token <token>` | OAuth2 access token | `WIKI_OAUTH_TOKEN` when set |
+| `--wiki-username <name>` | Bot Password username | `WIKI_USERNAME` when set |
+| `--wiki-password <password>` | Bot Password | `WIKI_PASSWORD` when set |
+| `--wiki-oauth-client-id <id>` | OAuth2 client ID | `MCP_OAUTH2_CLIENT_ID` when set |
+| `--wiki-oauth-client-secret <secret>` | Confidential OAuth2 client secret | `MCP_OAUTH2_CLIENT_SECRET` when set |
+| `--wiki-oauth-callback-port <port>` | Loopback callback port, from 1 to 65535 | Ephemeral port |
+| `--wiki-bot` | Mark page and Wikibase edits as bot edits by default | `false` |
+
+Prefer the environment variables for credentials: command-line arguments may be visible to other processes or retained by process managers. The server never includes credential values in its own logs. `--help` prints the option summary and `--version` prints the package version without starting the MCP transport.
+
 ## Configuration fields
 
 ### Top-level fields

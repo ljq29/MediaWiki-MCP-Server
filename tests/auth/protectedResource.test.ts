@@ -135,7 +135,7 @@ describe('buildProtectedResource', () => {
 	it('includes resource_documentation pointing at configuration.md OAuth section', () => {
 		const result = buildProtectedResource(makeInput());
 		expect(result?.resource_documentation).toBe(
-			'https://github.com/ProfessionalWiki/MediaWiki-MCP-Server/blob/master/docs/configuration.md#oauth',
+			'https://github.com/ljq29/MediaWiki-MCP-Server/blob/master/docs/configuration.md#oauth',
 		);
 	});
 
